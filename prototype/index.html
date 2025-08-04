@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Analysis Template</title>
+    <!-- Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .form-section {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .add-button {
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .add-button:hover {
+            transform: scale(1.05);
+        }
+        .add-button:active {
+            transform: scale(0.98);
+        }
+        .remove-button {
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .remove-button:hover {
+            transform: scale(1.1);
+        }
+        .remove-button:active {
+            transform: scale(0.95);
+        }
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #fff;
+            width: 24px;
+            height: 24px;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+        @-webkit-keyframes spin {
+            0% { -webkit-transform: rotate(0deg); }
+            100% { -webkit-transform: rotate(360deg); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="container space-y-8">
+        <header class="text-center space-y-2">
+            <h1 class="text-4xl font-bold text-gray-800">Policy Analysis Template</h1>
+            <p class="text-gray-600">Fill in the details below and an AI will generate a comprehensive policy analysis for you.</p>
+        </header>
+
+        <!-- Main Form -->
+        <div class="form-section space-y-6">
+
+            <!-- Problem Definition -->
+            <div>
+                <label for="problem-statement" class="block text-lg font-medium text-gray-700 mb-2">1. Problem Definition</label>
+                <textarea id="problem-statement" rows="4" class="w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="Describe the policy problem or issue in detail. What is the scope, and who is affected?"></textarea>
+            </div>
+
+            <!-- Policy Goals -->
+            <div>
+                <label for="policy-goals" class="block text-lg font-medium text-gray-700 mb-2">2. Policy Goals & Objectives</label>
+                <textarea id="policy-goals" rows="3" class="w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-colors" placeholder="What are the main goals and objectives of the policy? What do you hope to achieve?"></textarea>
+            </div>
+
+            <!-- Policy Options -->
+            <div>
+                <label class="block text-lg font-medium text-gray-700 mb-2">3. Policy Options</label>
+                <div id="options-container" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <input type="text" class="w-full p-3 border-gray-300 rounded-md shadow-sm" placeholder="e.g., Option A: Implement a new tax incentive.">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" class="w-full p-3 border-gray-300 rounded-md shadow-sm" placeholder="e.g., Option B: Launch a public awareness campaign.">
+                    </div>
+                </div>
+                <button id="add-option-btn" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 add-button flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Add Option
+                </button>
+            </div>
+
+            <!-- Evaluation Criteria -->
+            <div>
+                <label class="block text-lg font-medium text-gray-700 mb-2">4. Evaluation Criteria</label>
+                <div id="criteria-container" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <input type="text" class="w-full p-3 border-gray-300 rounded-md shadow-sm" placeholder="e.g., Effectiveness (Will it solve the problem?).">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" class="w-full p-3 border-gray-300 rounded-md shadow-sm" placeholder="e.g., Feasibility (Is it politically and logistically possible?).">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" class="w-full p-3 border-gray-300 rounded-md shadow-sm" placeholder="e.g., Cost (What is the financial impact?).">
+                    </div>
+                </div>
+                <button id="add-criteria-btn" class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-lg shadow-md hover:bg-blue-600 add-button flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Add Criteria
+                </button>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="pt-4">
+                <button id="generate-btn" class="w-full px-6 py-3 bg-green-600 text-white font-bold rounded-lg shadow-md hover:bg-green-700 transition-colors flex items-center justify-center gap-3">
+                    <span id="button-text">Generate Analysis</span>
+                    <div id="loading-spinner" class="loading-spinner hidden"></div>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Analysis Results -->
+        <div id="analysis-results" class="form-section hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Generated Policy Analysis</h2>
+            <div id="analysis-content" class="prose max-w-none text-gray-800 leading-relaxed">
+                <!-- Analysis content will be injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const problemStatementEl = document.getElementById('problem-statement');
+            const policyGoalsEl = document.getElementById('policy-goals');
+            const optionsContainer = document.getElementById('options-container');
+            const criteriaContainer = document.getElementById('criteria-container');
+            const addOptionBtn = document.getElementById('add-option-btn');
+            const addCriteriaBtn = document.getElementById('add-criteria-btn');
+            const generateBtn = document.getElementById('generate-btn');
+            const analysisResultsEl = document.getElementById('analysis-results');
+            const analysisContentEl = document.getElementById('analysis-content');
+            const buttonTextEl = document.getElementById('button-text');
+            const loadingSpinnerEl = document.getElementById('loading-spinner');
+
+            // --- Dynamic Input Field Functions ---
+
+            // Function to create a new input field with a remove button
+            const createInputField = (placeholder) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex items-center gap-2';
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'w-full p-3 border-gray-300 rounded-md shadow-sm';
+                input.placeholder = placeholder;
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'remove-button text-red-500 hover:text-red-700 transition-colors';
+                removeBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+                removeBtn.onclick = () => wrapper.remove();
+
+                wrapper.appendChild(input);
+                wrapper.appendChild(removeBtn);
+                return wrapper;
+            };
+
+            // Add new option input
+            addOptionBtn.addEventListener('click', () => {
+                optionsContainer.appendChild(createInputField('e.g., Option C: Increase funding for existing programs.'));
+            });
+
+            // Add new criteria input
+            addCriteriaBtn.addEventListener('click', () => {
+                criteriaContainer.appendChild(createInputField('e.g., Equity (Does it impact all groups fairly?).'));
+            });
+
+            // --- API Call Function ---
+
+            const callGeminiAPI = async (prompt) => {
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                // Simple exponential backoff retry mechanism
+                const maxRetries = 5;
+                let retryCount = 0;
+                while (retryCount < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            return result.candidates[0].content.parts[0].text;
+                        } else {
+                            throw new Error('Invalid API response structure.');
+                        }
+                    } catch (error) {
+                        console.error('API call failed:', error);
+                        retryCount++;
+                        const delay = Math.pow(2, retryCount) * 1000; // Exponential delay
+                        if (retryCount < maxRetries) {
+                            console.log(`Retrying in ${delay / 1000} seconds...`);
+                            await new Promise(res => setTimeout(res, delay));
+                        } else {
+                            throw new Error('Failed to fetch from API after multiple retries.');
+                        }
+                    }
+                }
+            };
+
+            // --- Main Analysis Generation Logic ---
+
+            generateBtn.addEventListener('click', async () => {
+                // Get all the input values
+                const problem = problemStatementEl.value.trim();
+                const goals = policyGoalsEl.value.trim();
+                const options = Array.from(optionsContainer.querySelectorAll('input'))
+                                   .map(input => input.value.trim())
+                                   .filter(val => val !== '');
+                const criteria = Array.from(criteriaContainer.querySelectorAll('input'))
+                                   .map(input => input.value.trim())
+                                   .filter(val => val !== '');
+
+                // Basic validation
+                if (!problem || !goals || options.length === 0 || criteria.length === 0) {
+                    analysisContentEl.innerHTML = '<p class="text-red-500">Please fill out all the fields and provide at least one option and one criterion.</p>';
+                    analysisResultsEl.classList.remove('hidden');
+                    return;
+                }
+
+                // Show loading state
+                buttonTextEl.textContent = 'Generating...';
+                loadingSpinnerEl.classList.remove('hidden');
+                generateBtn.disabled = true;
+                analysisContentEl.innerHTML = '';
+                analysisResultsEl.classList.remove('hidden');
+
+                try {
+                    // Construct the prompt for the LLM
+                    const prompt = `Perform a comprehensive policy analysis based on the following details. 
+                    Structure your response with clear headings for each section: "Problem Statement", "Policy Goals", "Policy Options", "Evaluation & Analysis", and "Recommendation".
+
+                    ### 1. Problem Definition
+                    ${problem}
+
+                    ### 2. Policy Goals & Objectives
+                    ${goals}
+
+                    ### 3. Policy Options
+                    ${options.map((option, index) => `- Option ${String.fromCharCode(65 + index)}: ${option}`).join('\n')}
+
+                    ### 4. Evaluation Criteria
+                    ${criteria.map(c => `- ${c}`).join('\n')}
+
+                    ### 5. Analysis
+                    Using the provided criteria, analyze and compare each policy option. Discuss the pros and cons of each option in relation to the criteria.
+
+                    ### 6. Recommendation
+                    Based on your analysis, provide a clear recommendation for the best policy option. Justify your choice by referencing the evaluation criteria.`;
+
+                    // Call the LLM to get the analysis
+                    const analysisText = await callGeminiAPI(prompt);
+                    analysisContentEl.innerHTML = analysisText.replace(/\n/g, '<br>'); // Use <br> for new lines
+                } catch (error) {
+                    console.error('Failed to generate analysis:', error);
+                    analysisContentEl.innerHTML = `<p class="text-red-500">An error occurred while generating the analysis. Please try again. Error: ${error.message}</p>`;
+                } finally {
+                    // Hide loading state
+                    buttonTextEl.textContent = 'Generate Analysis';
+                    loadingSpinnerEl.classList.add('hidden');
+                    generateBtn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
